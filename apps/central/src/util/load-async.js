@@ -135,6 +135,9 @@ const loaders = new Map()
   .set('ProjectShow', loader(() => import(
     '../components/project/show.vue'
   )))
+  .set('ScientificQuality', loader(() => import(
+    '../components/project/scientific-quality.vue'
+  )))
   .set('ProjectUserList', loader(() => import(
     '../components/project/user/list.vue'
   )))

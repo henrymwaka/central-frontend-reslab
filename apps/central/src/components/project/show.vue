@@ -30,6 +30,12 @@ except according to the terms contained in the LICENSE file.
             </span>
           </router-link>
         </li>
+        <li v-if="canUpdate"
+          :class="tabClass('scientific-quality')" role="presentation">
+          <router-link :to="tabPath('scientific-quality')">
+            Scientific Quality
+          </router-link>
+        </li>
         <li v-if="canRoute(tabPath('entity-lists'))" :class="tabClass('entity-lists')"
           role="presentation">
           <router-link :to="tabPath('entity-lists')">

@@ -620,6 +620,26 @@ describe('createCentralRouter()', () => {
         mockLogin({ role: 'none' });
       });
 
+      describe('ScientificQuality', () => {
+        it('redirects a project viewer', () => {
+          testData.extendedProjects.createPast(1, { role: 'viewer' });
+          return load('/projects/1/scientific-quality')
+            .respondFor('/', { users: false })
+            .afterResponses(app => {
+              app.vm.$route.path.should.equal('/');
+            });
+        });
+
+        it('redirects a Data Collector', () => {
+          testData.extendedProjects.createPast(1, { role: 'formfill' });
+          return load('/projects/1/scientific-quality')
+            .respondFor('/', { users: false })
+            .afterResponses(app => {
+              app.vm.$route.path.should.equal('/');
+            });
+        });
+      });
+
       describe('ProjectSettings', () => {
         it('redirects a user whose first navigation is to the route', () => {
           testData.extendedProjects.createPast(1, { role: 'viewer' });

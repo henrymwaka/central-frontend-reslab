@@ -79,6 +79,7 @@ const responsesByComponent = {
     users: true
   }),
   ProjectShow: componentResponses({ project: true }),
+  ScientificQuality: [],
   ProjectOverview: componentResponses({ forms: true, deletedForms: () => [] }),
   ProjectUserList: componentResponses({
     roles: true,

@@ -3,6 +3,7 @@ import Breadcrumbs from '../../../src/components/breadcrumbs.vue';
 import Loading from '../../../src/components/loading.vue';
 import NotFound from '../../../src/components/not-found.vue';
 import ProjectOverview from '../../../src/components/project/overview.vue';
+import ScientificQuality from '../../../src/components/project/scientific-quality.vue';
 
 import testData from '../../data';
 import { findTab } from '../../util/dom';
@@ -151,6 +152,37 @@ describe('ProjectShow', () => {
     });
   });
 
+
+  describe('scientific quality dashboard', () => {
+    it('renders the assessment controls without fabricated metrics for an administrator', async () => {
+      mockLogin({ role: 'admin' });
+      testData.extendedProjects.createPast(1);
+
+      const app = await load('/projects/1/scientific-quality');
+
+      app.getComponent(ScientificQuality).exists().should.be.true;
+      app.text().should.contain('No illustrative figures are used');
+      app.text().should.contain('Load published Forms');
+      app.text().should.not.contain('84.6%');
+    });
+
+    it('does not expose the project tab to a Data Collector', async () => {
+      mockLogin({ role: 'none' });
+      testData.extendedProjects.createPast(1, { role: 'formfill' });
+
+      const app = await load('/projects/1', {
+        attachTo: document.body
+      }, {
+        deletedForms: false
+      });
+
+      app.findAll('#page-head-tabs a')
+        .map(wrapper => wrapper.text())
+        .should.not.contain('Scientific Quality');
+    });
+  });
+
+
   describe('tabs', () => {
     it('shows all tabs to an administrator', async () => {
       mockLogin({ role: 'admin' });
@@ -160,6 +192,7 @@ describe('ProjectShow', () => {
       const li = app.findAll('#page-head-tabs li');
       li.map(wrapper => wrapper.get('a').text()).should.eql([
         'Forms 1',
+        'Scientific Quality',
         'Entity Lists 1',
         'Project Roles',
         'App Users',

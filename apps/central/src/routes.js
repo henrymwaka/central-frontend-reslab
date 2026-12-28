@@ -295,6 +295,18 @@ const routes = [
         }
       }),
       asyncRoute({
+        path: 'scientific-quality',
+        component: 'ScientificQuality',
+        props: true,
+        loading: 'tab',
+        meta: {
+          validateData: {
+            project: () => project.permits(['project.update'])
+          },
+          title: () => ['Scientific Quality', project.name]
+        }
+      }),
+      asyncRoute({
         path: 'users',
         component: 'ProjectUserList',
         props: true,
